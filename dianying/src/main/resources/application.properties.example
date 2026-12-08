@@ -1,0 +1,8 @@
+# 复制本文件为 application.properties（同目录下），填入自己的值。
+# application.properties 已在 .gitignore 中被忽略，不会提交到仓库。
+#
+# SESSDATA 是 B 站账号登录凭证，等价于登录状态，请勿泄露给他人。
+# 获取：登录 bilibili.com -> F12 -> Application -> Cookies -> SESSDATA
+# 注意：原样复制，不要做 URL 解码（里面会有 %2C 这类字符）
+
+bili.sessdata=

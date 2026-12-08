@@ -48,7 +48,18 @@
 
 **tmdb-crawler**：复制 `src/main/resources/application.properties.example` 为 `application.properties`，填入自己的 TMDB API Key（[免费申请](https://www.themoviedb.org/settings/api)）。
 
-**dianying**：B 站 SESSDATA 通过环境变量传入，不要写进代码。
+**dianying**：把 `src/main/resources/application.properties.example` 复制为同目录下的 `application.properties`，在 `bili.sessdata=` 后面填入自己的 SESSDATA 即可，不用改代码。
+
+```properties
+bili.sessdata=你的SESSDATA
+```
+
+也支持环境变量，优先级更高（适合 CI 或运行 jar 时外挂配置）。代码里的读取顺序是：
+
+1. 环境变量 `BILI_SESSDATA`
+2. JVM 参数 `-Dbili.sessdata=xxx`
+3. 工作目录下的 `application.properties`
+4. classpath 下的 `application.properties`
 
 ```bash
 # Windows PowerShell
@@ -60,7 +71,9 @@ $env:BILI_SESSDATA="你的SESSDATA"
 export BILI_SESSDATA="你的SESSDATA"
 ```
 
-获取方式：登录 bilibili.com → F12 → Application → Cookies → 复制 `SESSDATA` 的值。
+获取方式：登录 bilibili.com → F12 → Application → Cookies → 复制 `SESSDATA` 的值（原样复制，不要做 URL 解码）。
+
+未配置时程序不会报错，只会以游客身份请求，并在控制台打印一条提示——部分需要登录的接口会返回未登录。
 
 ## 构建与运行
 

@@ -1,0 +1,56 @@
+# 复制此文件为 application.properties 后填入自己的值
+# application.properties 已被 .gitignore 忽略，不会提交到仓库
+
+# =========================
+# TMDB
+# =========================
+# 到 https://www.themoviedb.org/settings/api 免费申请
+tmdb.api-key=在这里填入你的TMDB_API_KEY
+
+# TMDB API v3
+tmdb.base-url=https://api.themoviedb.org/3
+
+# 图片地址前缀
+tmdb.image-prefix=https://image.tmdb.org/t/p/w500
+
+# 请求语言，可改成 zh-CN
+tmdb.language=zh-CN
+
+# 可选地区，例如 CN；不需要可留空
+tmdb.region=
+
+# =========================
+# Crawler
+# =========================
+# 每个类型抓取页数：5页，每页约20条
+crawler.pages=5
+
+# 两次完整采集之间的间隔。
+# 0 = 启动后只采集一次
+# 600000 = 每10分钟采集一次
+crawler.interval-ms=600000
+
+# 请求失败重试次数
+crawler.retry-times=3
+
+# 每次请求之间暂停毫秒数，避免连续请求过快
+crawler.request-delay-ms=300
+
+# =========================
+# Kafka
+# =========================
+kafka.bootstrap-servers=127.0.0.1:9092
+kafka.topic=tmdb_movie
+
+# Kafka Producer
+kafka.acks=all
+kafka.retries=3
+kafka.linger-ms=10
+kafka.compression-type=snappy
+
+# =========================
+# Logging
+# =========================
+org.slf4j.simpleLogger.defaultLogLevel=info
+org.slf4j.simpleLogger.showDateTime=true
+org.slf4j.simpleLogger.dateTimeFormat=yyyy-MM-dd HH:mm:ss

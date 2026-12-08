@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影分析 - 实时电影大屏</title>
+    <link rel="stylesheet" href="css/common.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="dashboard">
+    <header class="header">
+        <div class="header-title"><span>电影</span>数据分析</div>
+        <div id="updateTime" class="update-time">最后更新：--:--:--</div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-item" data-page="index.html">首页总览</div>
+        <div class="nav-item" data-page="movie.html">电影分析</div>
+        <div class="nav-item" data-page="comment.html">评论舆情</div>
+        <div class="nav-item" data-page="type.html">类型对比</div>
+    </nav>
+
+    <!-- ★ 实时数据流（分层） -->
+    <div class="ticker">
+        <div class="ticker-header">
+            <span class="ticker-dot"></span>
+            <span class="ticker-title">实时数据流</span>
+        </div>
+        <div class="ticker-body">
+            <div id="tickerTrack" class="ticker-track">
+                <span>最新消息：电影数据正在实时更新...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ★ 下拉框区域 -->
+    <div class="toolbar">
+        <label>热门电影：</label>
+        <select id="movieSelect" class="movie-select">
+            <option value="">请选择电影</option>
+        </select>
+        <span id="selectedMovieInfo" style="margin-left:20px;color:#94a3b8;"></span>
+    </div>
+
+    <section class="chart-grid">
+        <div class="card">
+            <div class="card-title">热门电影榜 TOP 20</div>
+            <div id="hotMovieChart" class="chart-large"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">评分分布</div>
+            <div id="ratingChart" class="chart-large"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">上映年份分布</div>
+            <div id="yearChart" class="chart-large"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">电影详情</div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                    <tr><th>电影名称</th><th>上映日期</th><th>评分</th><th>热度</th></tr>
+                    </thead>
+                    <tbody id="movieTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div id="loadingMask" class="loading-mask">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">正在加载实时数据...</div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/movie.js?v=10"></script>
+</body>
+</html>

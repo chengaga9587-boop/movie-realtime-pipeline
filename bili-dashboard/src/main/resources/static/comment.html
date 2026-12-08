@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>评论舆情 - 实时电影大屏</title>
+    <link rel="stylesheet" href="css/common.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="dashboard">
+    <header class="header">
+        <div class="header-title"><span>评论</span>舆情分析</div>
+        <div id="updateTime" class="update-time">最后更新：--:--:--</div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-item" data-page="index.html">首页总览</div>
+        <div class="nav-item" data-page="movie.html">电影分析</div>
+        <div class="nav-item" data-page="comment.html">评论舆情</div>
+        <div class="nav-item" data-page="type.html">类型对比</div>
+    </nav>
+
+    <!-- ★ 实时数据流（分层） -->
+    <div class="ticker">
+        <div class="ticker-header">
+            <span class="ticker-dot"></span>
+            <span class="ticker-title">实时数据流</span>
+        </div>
+        <div class="ticker-body">
+            <div id="tickerTrack" class="ticker-track">
+                <span>最新消息：系统正在加载实时电影数据...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 实时评论数据流 -->
+    <div class="card">
+        <div class="card-title">实时评论数据流</div>
+        <div id="commentStream" class="comment-stream"></div>
+    </div>
+    <div style="height:14px"></div>
+
+    <section class="chart-grid">
+        <div class="card">
+            <div class="card-title">评论量趋势</div>
+            <div id="trendChart" class="chart"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">评论时段分布</div>
+            <div id="hourChart" class="chart"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">评论最多的视频 TOP 10</div>
+            <div id="videoChart" class="chart"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">高赞评论榜</div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                    <tr><th>用户</th><th>评论内容</th><th>点赞</th></tr>
+                    </thead>
+                    <tbody id="likeTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div id="loadingMask" class="loading-mask">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">正在加载实时数据...</div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/comment.js?v=10"></script>
+</body>
+</html>

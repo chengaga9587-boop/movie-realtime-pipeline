@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>类型对比 - 实时电影大屏</title>
+    <link rel="stylesheet" href="css/common.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="dashboard">
+    <header class="header">
+        <div class="header-title"><span>电影类型</span>对比分析</div>
+        <div id="updateTime" class="update-time">最后更新：--:--:--</div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-item" data-page="index.html">首页总览</div>
+        <div class="nav-item" data-page="movie.html">电影分析</div>
+        <div class="nav-item" data-page="comment.html">评论舆情</div>
+        <div class="nav-item" data-page="type.html">类型对比</div>
+    </nav>
+
+    <!-- ★ 实时数据流（分层） -->
+    <div class="ticker">
+        <div class="ticker-header">
+            <span class="ticker-dot"></span>
+            <span class="ticker-title">实时数据流</span>
+        </div>
+        <div class="ticker-body">
+            <div id="tickerTrack" class="ticker-track">
+                <span>最新消息：类型分析数据正在加载...</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="chart-grid">
+        <div class="card">
+            <div class="card-title">电影类型分布</div>
+            <div id="typePieChart" class="chart"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">各类型平均评分</div>
+            <div id="typeRatingChart" class="chart"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">评分 vs 热度</div>
+            <div id="scatterChart" class="chart"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">多维度对比</div>
+            <div id="stackChart" class="chart"></div>
+        </div>
+    </section>
+
+</div>
+
+<div id="loadingMask" class="loading-mask">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">正在加载实时数据...</div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/type.js?v=10"></script>
+</body>
+</html>

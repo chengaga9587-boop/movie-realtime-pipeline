@@ -1,0 +1,37 @@
+# ===== 构建产物 =====
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+
+# ===== IDE / 编辑器 =====
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+
+# ===== 日志与临时文件 =====
+*.log
+logs/
+*.tmp
+*.bak
+
+# ===== 本地配置（可能含密钥，不提交）=====
+application.properties
+application-*.properties
+*.env
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# maven-shade 生成的文件
+dependency-reduced-pom.xml

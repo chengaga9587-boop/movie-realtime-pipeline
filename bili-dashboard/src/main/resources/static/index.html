@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影实时流数据可视化大屏</title>
+    <link rel="stylesheet" href="css/common.css?v=20">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="dashboard">
+    <header class="header">
+        <div class="header-title">电影<span>实时流数据</span>可视化大屏</div>
+        <div id="updateTime" class="update-time">最后更新：--:--:--</div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-item" data-page="index.html">首页总览</div>
+        <div class="nav-item" data-page="movie.html">电影分析</div>
+        <div class="nav-item" data-page="comment.html">评论舆情</div>
+        <div class="nav-item" data-page="type.html">类型对比</div>
+    </nav>
+
+    <div class="ticker">
+        <div class="ticker-header">
+            <span class="ticker-dot"></span>
+            <span class="ticker-title">实时数据流</span>
+        </div>
+        <div class="ticker-body">
+            <div id="tickerTrack" class="ticker-track">
+                <span>最新消息：系统正在加载实时电影数据...</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-title">评论总数</div>
+            <span id="commentCount" class="kpi-value">0</span>
+            <span class="kpi-unit">条</span>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">电影总数</div>
+            <span id="movieCount" class="kpi-value">0</span>
+            <span class="kpi-unit">部</span>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">用户总数</div>
+            <span id="userCount" class="kpi-value">0</span>
+            <span class="kpi-unit">人</span>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">视频总数</div>
+            <span id="videoCount" class="kpi-value">0</span>
+            <span class="kpi-unit">个</span>
+        </div>
+    </section>
+
+    <section class="chart-grid">
+        <div class="card">
+            <div class="card-title">电影评分分布</div>
+            <div id="ratingChart" class="chart"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">评论量趋势</div>
+            <div id="commentTrendChart" class="chart"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">TOP 10 视频</div>
+            <div id="videoChart" class="chart"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">上映年份分布</div>
+            <div id="yearChart" class="chart"></div>
+        </div>
+    </section>
+</div>
+
+<div id="loadingMask" class="loading-mask">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">正在加载实时数据...</div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/index.js?v=20"></script>
+</body>
+</html>

@@ -18,6 +18,15 @@
 | `bili-flink` | Flink 流处理作业，消费 Kafka 写入 ClickHouse | Flink、Kafka、ClickHouse |
 | `bili-dashboard` | 数据可视化大屏，提供 REST 接口 + 前端页面 | Spring Boot、原生 HTML/CSS/JS、ECharts 5.4.3 |
 
+此外还有几个环境相关文件：
+
+| 文件 | 用途 |
+| --- | --- |
+| `docker-compose.yml` | 一键启动 Kafka + ClickHouse + Kafka UI |
+| `sql/01_schema.sql` | ClickHouse 建库建表脚本，容器首次启动自动执行 |
+| `sql/02_ads_refresh.sql` | 大屏汇总表的刷新语句 |
+| `docs/环境部署.md` | 完整部署说明与常见问题 |
+
 ## 各模块说明
 
 ### tmdb-crawler
@@ -40,7 +49,26 @@
 
 - JDK 8+
 - Maven 3.6+
-- Kafka、ClickHouse、Flink（需自行部署，或本地 Docker 起）
+- Docker Desktop（用来起 Kafka 和 ClickHouse）
+
+Flink 不需要单独部署——`bili-flink` 里的三个作业都带 `main()` 方法，直接在 IDEA 里运行即可。
+
+## 快速开始
+
+```bash
+# 1. 一键启动 Kafka + ClickHouse（ClickHouse 自动建库建表）
+docker compose up -d
+
+# 2. 验证
+curl http://localhost:8123/ping
+docker exec -i bili-clickhouse clickhouse-client -q "SHOW TABLES FROM bili"
+```
+
+Kafka 对外端口 `9092`，ClickHouse HTTP 端口 `8123`，Kafka 管理界面 http://localhost:8081。
+
+> 代码里默认连的是 `192.168.152.166`（原作者虚拟机地址）。用本地 Docker 时改成 `localhost` 即可，需要修改的文件清单见 [docs/环境部署.md](docs/环境部署.md)。
+
+数据库表结构在 [`sql/01_schema.sql`](sql/01_schema.sql)，大屏汇总表的刷新语句在 [`sql/02_ads_refresh.sql`](sql/02_ads_refresh.sql)。完整部署说明（含虚拟机部署、镜像分享等方案）见 [docs/环境部署.md](docs/环境部署.md)。
 
 ## 本地配置
 
